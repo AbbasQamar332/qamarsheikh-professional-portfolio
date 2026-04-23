@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Qamar Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#0f0f23;padding-top:80px;">
+  <div class="container">
+    <div class="admin-container">
+      <h1 style="text-align:center;color:#00d4ff;margin-bottom:2rem;">Admin Dashboard</h1>
+      
+      <!-- Login Form (initially shown) -->
+      <div id="loginSection">
+        <form id="loginForm" class="admin-form" style="max-width:400px;margin:0 auto;">
+          <h3>Login</h3>
+          <div class="form-group">
+            <input type="email" id="adminEmail" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="adminPassword" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Login</button>
+        </form>
+      </div>
+
+      <!-- Dashboard (hidden initially) -->
+      <div id="dashboard" style="display:none;">
+        <div style="text-align:center;margin-bottom:2rem;">
+          <button id="logoutBtn" class="btn" style="background:#ff6b6b;">Logout</button>
+        </div>
+
+        <!-- Upload Profile/CV -->
+        <div style="margin-bottom:3rem;">
+          <h3>Upload Profile Image & CV</h3>
+          <form id="uploadForm" class="admin-form" enctype="multipart/form-data">
+            <div class="form-group">
+              <label>Profile Image</label>
+              <input type="file" id="profileFile" accept="image/*">
+            </div>
+            <div class="form-group">
+              <label>CV (PDF)</label>
+              <input type="file" id="cvFile" accept=".pdf">
+            </div>
+            <button type="submit" class="btn">Upload Files</button>
+          </form>
+          <p id="uploadStatus"></p>
+        </div>
+
+        <!-- Manage Projects -->
+        <div style="margin-bottom:3rem;">
+          <h3>Projects</h3>
+          <form id="projectForm" class="admin-form">
+            <div class="form-group">
+              <input type="text" id="projTitle" placeholder="Project Title">
+            </div>
+            <div class="form-group">
+              <textarea id="projDesc" placeholder="Description"></textarea>
+            </div>
+            <div class="form-group">
+              <input type="url" id="projLink" placeholder="Project Link (optional)">
+            </div>
+            <div class="form-group">
+              <input type="url" id="projImage" placeholder="Image URL (optional)">
+            </div>
+            <button type="submit" class="btn">Add Project</button>
+          </form>
+          <div id="projectsList"></div>
+        </div>
+
+        <!-- Contact Messages -->
+        <h3>Contact Messages</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Admin-specific script loaded after main script
+    document.addEventListener('DOMContentLoaded', adminInit);
+  </script>
+</body>
+</html>
